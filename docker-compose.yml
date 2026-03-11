@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  web:
+    image: nginx:alpine
+    container_name: laravel-web
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - laravel-data:/var/www:ro
+      - ./config/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - private-net
+
+networks:
+  private-net:
+    name: private-net
+    driver: bridge
+
+volumes:
+  laravel-data:
+    external: true
